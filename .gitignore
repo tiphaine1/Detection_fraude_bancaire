@@ -10,3 +10,6 @@ __pycache__/
 # Environnements virtuels
 .venv/
 venv/
+
+# Copies locales des données (bronze/silver/gold)
+data/
