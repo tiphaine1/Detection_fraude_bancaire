@@ -16,16 +16,16 @@ BASE = os.environ.get("BASE", "data")
 SEUIL_RAFALE = int(os.environ.get("SEUIL_RAFALE", "5"))
 con = duckdb.connect()
 
-con.sql(f"""
+con.execute(f"""
 CREATE TABLE t AS
 SELECT DISTINCT tx_id, card_id, CAST(ts AS TIMESTAMP) AS ts, merchant_cat,
        upper(country) AS country, CAST(amount AS DOUBLE) AS amount, channel
 FROM (SELECT DISTINCT * FROM read_csv('{BASE}/bronze/transactions.csv', all_varchar = true))
 WHERE nullif(trim(amount), '') IS NOT NULL
 """)
-print("lignes silver (DuckDB) :", con.sql("SELECT count(*) FROM t").fetchone()[0])
+print("lignes silver (DuckDB) :", con.execute("SELECT count(*) FROM t").fetchone()[0])
 
-con.sql(f"""
+con.execute(f"""
 CREATE TABLE alertes AS
 SELECT a.tx_id
 FROM t a JOIN t b
@@ -34,8 +34,8 @@ FROM t a JOIN t b
 GROUP BY a.tx_id
 HAVING count(*) >= {SEUIL_RAFALE}
 """)
-n = con.sql("SELECT count(*) FROM alertes").fetchone()[0]
-vp = con.sql(f"""
+n = con.execute("SELECT count(*) FROM alertes").fetchone()[0]
+vp = con.execute(f"""
 SELECT count(*) FROM alertes a
 JOIN read_csv('{BASE}/bronze/labels.csv', all_varchar = true) l USING (tx_id)
 """).fetchone()[0]
