@@ -41,11 +41,11 @@ spec:
             - |
               set -e
               for f in /data/*.csv; do
-                aws s3 cp "$f" "s3://$LAB_BUCKET_NAME/bronze/$(basename "$f")" \
+                aws s3 cp "$f" "s3://$LAB_BUCKET_NAME/$S3_PREFIX/bronze/$(basename "$f")" \
                   --endpoint-url "$AWS_ENDPOINT_URL" \
                   --region "$AWS_DEFAULT_REGION"
               done
-              aws s3 ls "s3://$LAB_BUCKET_NAME/bronze/" --recursive \
+              aws s3 ls "s3://$LAB_BUCKET_NAME/$S3_PREFIX/bronze/" --recursive \
                 --endpoint-url "$AWS_ENDPOINT_URL" \
                 --region "$AWS_DEFAULT_REGION"
           envFrom:

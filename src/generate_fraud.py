@@ -5,7 +5,7 @@ import random
 from datetime import datetime, timedelta
 
 # Graine fixe pour obtenir les mêmes données à chaque exécution
-random.seed(23)
+random.seed(1109)
 
 N_CARDS = 2000
 N_TX = 36000
@@ -139,7 +139,41 @@ for _ in range(80):
     )
 
 
-# 5. Création de la vérité terrain
+# 5. Fraude par montants ronds répétés (type ajouté par notre groupe)
+# 3 achats en ligne de 100 à 300 EUR (multiples de 50), espacés d'environ 2 h
+for _ in range(30):
+    c = random.randint(1, N_CARDS)
+
+    t0 = start + timedelta(
+        seconds=random.randint(0, 29 * 86400)
+    )
+
+    for k in range(3):
+        add(
+            c,
+            t0 + timedelta(hours=2 * k, minutes=random.randint(0, 50)),
+            "FR",
+            random.choice([100, 150, 200, 250, 300]),
+            "high-tech",
+            "en_ligne",
+            "montant_rond_repete"
+        )
+
+
+# Cas légitimes trompeurs : 2 ou 3 achats ronds le même jour (cadeaux)
+for i in range(18):
+    c = random.randint(1, N_CARDS)
+
+    t0 = start + timedelta(
+        seconds=random.randint(0, 29 * 86400)
+    )
+
+    for k in range(3 if i < 4 else 2):
+        add(c, t0 + timedelta(hours=3 * k), "FR",
+            random.choice([100, 150]), "vetements", "en_ligne")
+
+
+# 6. Création de la vérité terrain
 labels = [
     {
         "tx_id": r["tx_id"],
@@ -155,7 +189,7 @@ for r in tx:
     del r["fraud"]
 
 
-# 6. Injection de défauts de qualité
+# 7. Injection de défauts de qualité
 # 80 montants manquants
 for r in random.sample(tx, 80):
     r["amount"] = ""
@@ -171,7 +205,7 @@ tx += random.sample(tx, 150)
 random.shuffle(tx)
 
 
-# 7. Écriture des fichiers CSV
+# 8. Écriture des fichiers CSV
 with open("transactions.csv", "w", newline="", encoding="utf-8") as f:
     writer = csv.DictWriter(f, fieldnames=list(tx[0]))
     writer.writeheader()
