@@ -13,3 +13,13 @@ venv/
 
 # Copies locales des données (bronze/silver/gold)
 data/
+
+# Secrets : aucune clé S3 ne doit atteindre GitHub
+s3.env
+*.env
+
+# Fichiers temporaires de Spark
+spark-warehouse/
+metastore_db/
+derby.log
+logs/
