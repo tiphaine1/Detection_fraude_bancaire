@@ -1,7 +1,0 @@
-namespace=user-j-pimaghalontchi-ece  date=2026-12-09 22:31:32
-essai 1 : durée totale : 336.9 s (shuffle partitions = 200)
-essai 2 : durée totale : 343.3 s (shuffle partitions = 200)
-essai 3 : durée totale : 352.4 s (shuffle partitions = 200)
-essai 1 : durée totale : 111.9 s (shuffle partitions = 8)
-essai 2 : durée totale : 107.6 s (shuffle partitions = 8)
-essai 3 : durée totale : 108.1 s (shuffle partitions = 8)
