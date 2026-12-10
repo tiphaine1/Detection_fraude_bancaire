@@ -1,0 +1,25 @@
+# src/temps_reel.py, 10/12/2026, namespace user-tl-kenmogneyoute-ece
+# données : src/generate_fraud.py (graine 23), nettoyage bronze -> silver refait à la volée ; commande : BASE=/tmp/tl python src/temps_reel.py
+lignes silver : 36440 ; fraudes : 480 ; seuil rafale : 5
+coût : 5 EUR par fausse alerte, 100 EUR par fraude manquée
+version     regle       alertes    VP    FP precision  rappel     f1  cout_eur
+centree     rafale          360   360     0     1.000   0.750  0.857     12000
+centree     voyage           78    41    37     0.526   0.085  0.147     44085
+centree     montant         171    91    80     0.532   0.190  0.280     39300
+centree     score >= 1      597   480   117     0.804   1.000  0.891       585
+temps_reel  rafale          120   120     0     1.000   0.250  0.400     36000
+temps_reel  voyage           78    41    37     0.526   0.085  0.147     44085
+temps_reel  montant         123    61    62     0.496   0.127  0.202     42210
+temps_reel  score >= 1      312   213    99     0.683   0.444  0.538     27195
+fraudes détectées par type (score >= 1) :
+  centree     montant_anormal 80/80 ; rafale 360/360 ; voyage_impossible 40/40
+  temps_reel  montant_anormal 52/80 ; rafale 121/360 ; voyage_impossible 40/40
+seuil 2     rafale          461   300   161     0.651   0.625  0.638     18805
+seuil 2     score >= 1      647   393   254     0.607   0.819  0.697      9970
+seuil 3     rafale          242   241     1     0.996   0.502  0.668     23905
+seuil 3     score >= 1      434   334   100     0.770   0.696  0.731     15100
+seuil 4     rafale          181   181     0     1.000   0.377  0.548     29900
+seuil 4     score >= 1      373   274    99     0.735   0.571  0.642     21095
+seuil 5     rafale          120   120     0     1.000   0.250  0.400     36000
+seuil 5     score >= 1      312   213    99     0.683   0.444  0.538     27195
+rafales frauduleuses : 60 cartes, 6.0 achats en moyenne ; en temps réel, 4.0 achats passent avant la 1re alerte (seuil 5) ; 0 rafales jamais signalées
