@@ -15,11 +15,13 @@ COLONNES = ["r_rafale", "r_voyage", "r_montant", "r_rond"]
 
 
 def ajoute_regles(silver, seuil_rafale=5, seuil_montant=8, fenetre_voyage=1800,
-                  seuil_rond=3, corrige_null=True):
+                  seuil_rond=3, corrige_null=True, passe_seulement=False):
     ts = F.col("ts").cast("long")
     w_ordre = Window.partitionBy("card_id").orderBy(ts, "tx_id")  # ordre déterministe
-    w_10min = Window.partitionBy("card_id").orderBy(ts).rangeBetween(-600, 600)
-    w_24h = Window.partitionBy("card_id").orderBy(ts).rangeBetween(-86400, 86400)
+    fin_10min = 0 if passe_seulement else 600
+    fin_24h = 0 if passe_seulement else 86400
+    w_10min = Window.partitionBy("card_id").orderBy(ts).rangeBetween(-600, fin_10min)
+    w_24h = Window.partitionBy("card_id").orderBy(ts).rangeBetween(-86400, fin_24h)
     w_carte = Window.partitionBy("card_id")
     rond = ((F.col("channel") == "en_ligne") & (F.col("amount") >= 100)
             & (F.col("amount") % 50 == 0))
