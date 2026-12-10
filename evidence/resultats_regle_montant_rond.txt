@@ -1,0 +1,15 @@
+=== EXPÉRIENCE : fraudes à montant rond AJOUTÉES en mémoire (rien n'est écrit) ===
+ajouts : 40 séries de 3 achats frauduleux ; achats ronds honnêtes : 300 seuls, 30 paires, 5 triplets (495 lignes en tout)
+lignes testées : 36935 ; fraudes : 600 dont 120 à montant rond
++-------------------+-------+---+---+---------+------+---------+--------+
+|detecteur          |alertes|VP |FP |precision|rappel|ronds_vus|cout_eur|
++-------------------+-------+---+---+---------+------+---------+--------+
+|3 règles           |573    |486|87 |0.848    |0.81  |9/120    |11835   |
+|4e règle seule, N=1|497    |120|377|0.241    |0.2   |120/120  |49885   |
+|3 règles + 4e, N=1 |1040   |597|443|0.574    |0.995 |120/120  |2515    |
+|4e règle seule, N=2|199    |120|79 |0.603    |0.2   |120/120  |48395   |
+|3 règles + 4e, N=2 |763    |597|166|0.782    |0.995 |120/120  |1130    |
+|4e règle seule, N=3|137    |120|17 |0.876    |0.2   |120/120  |48085   |
+|3 règles + 4e, N=3 |701    |597|104|0.852    |0.995 |120/120  |820     |
++-------------------+-------+---+---+---------+------+---------+--------+
+
