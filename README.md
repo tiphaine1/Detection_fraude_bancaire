@@ -27,6 +27,9 @@ Des règles simples (rafale, voyage impossible, montant anormal, montants ronds 
 5. `bash src/cronjob.sh` : CronJob nocturne, déclenché une fois puis suspendu
 6. `source src/env.sh && BASE=$S3A bash src/bench_partitions.sh` : 200 contre 8 partitions
 
+## Détection au moment du paiement
+Les règles rafale et ronds regardent aussi les transactions suivantes. `ajoute_regles(..., passe_seulement=True)` limite leurs fenêtres au passé. Comparaison : `source src/env.sh && BASE=$S3A python src/compare_passe.py` (résultats dans `evidence/resultats_passe_seulement.txt`) : avec le réglage final, le rappel du score >= 1 passe de 1,000 à 0,498 et le coût de 445 € à 29 005 €.
+
 ## Redémarrage
 - Chaque étape est relançable (écritures `overwrite`, `kubectl apply`, Jobs recréés).
 - `ExpiredToken` : supprimer et relancer le service Onyxia, puis reprendre à l'étape 1.
