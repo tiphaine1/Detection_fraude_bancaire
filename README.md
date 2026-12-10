@@ -32,3 +32,13 @@ Des règles simples (rafale, voyage impossible, montant anormal, montants ronds 
 - `ExpiredToken` : supprimer et relancer le service Onyxia, puis reprendre à l'étape 1.
 - Job en échec : `kubectl logs job/ingest-bronze --all-containers`, corriger, relancer l'étape 3.
 - Contrôle qualité en échec : le pipeline s'arrête avant d'écrire.
+
+## Service Onyxia à 2 Go de mémoire
+Sur un service à 2 Go, Spark est arrêté par le conteneur (`oom_kill` dans `/sys/fs/cgroup/memory.events`). Avant `run_all.sh` :
+`export DRIVER_MEM=512m PYSPARK_SUBMIT_ARGS="--driver-java-options '-XX:ActiveProcessorCount=2 -XX:+UseSerialGC -XX:MaxMetaspaceSize=200m -XX:MaxDirectMemorySize=96m' pyspark-shell"`
+Avec ce réglage, le pipeline complet passe en 95 s (captures 21 à 24). Avec 200 partitions de shuffle, il échoue toujours sur 2 Go.
+
+## Répartition du travail
+- **KENMOGNE YOUTE Tiphaine Laure** : structure du dépôt, générateur de données (`src/generate_fraud.py`), Job Kubernetes d'ingestion (`k8s/job-ingest.yaml`), première version du pipeline (nettoyage silver, règles par fenêtres Spark, correctif du score NULL), première vérification DuckDB, mesure des partitions de shuffle sur 2 Go, exécution complète sur son namespace (captures 21 à 24).
+- **PIMAGHA LONTCHI Jaurès** : quatrième règle et coût métier, quarantaine et contrôles bloquants, vérification DuckDB des quatre règles, balayage des seuils, MLlib, partitionnement par date, Iceberg, CronJob, mesures pandas/DuckDB/Spark, captures 01 à 20.
+- Commun : choix du sujet, relecture du code et rédaction du rapport.
