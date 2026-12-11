@@ -1,9 +1,9 @@
 # Historique des envois sur GitHub : qui a envoyé quoi, et quand
 
-Je suis Jaurès PIMAGHA LONTCHI. J'ai écrit ce document pour que les dates affichées dans ce dépôt soient bien comprises, surtout celles des fichiers de Tiphaine KENMOGNE YOUTE, qui sont différentes de leurs dates d'origine. Il décrit, fichier par fichier, ce qui a été envoyé, par qui et à quelle date.
+Je suis Jaurès PIMAGHA LONTCHI. J'ai écrit ce document pour que les dates affichées dans ce dépôt soient bien comprises, surtout celles des fichiers de Tiphaine KENMOGNE YOUTE, qui sont différentes de leurs dates d'origine. Il décrit, fichier par fichier, ce qui a été envoyé, par qui et à quelle date. Nous avons d'abord évolué ensemble en faisant des push uniquement à partir de son compte mais en voulant faire les push à partir du mien, j'ai fait une erreur et j'ai remplacé la plupart de ses fichiers parce que je travaillais seul ce jour là puisqu'elle était souffrante. Elle m'en a fait la remarque dans la matinée et plusieurs évènements destinés à rétablir ce qu'elle avait fait, ont intervenus. Je vous les détails plus bas. 
 
 - **Sources** : l'historique Git (`git log`) et l'onglet *Activity* du dépôt, qui donne l'heure réelle de chaque envoi (push).
-- **Heures** : heure de Paris (UTC+1), année 2026.
+- **Heures** : heure de Paris.
 - **Qui** : « moi » désigne mon compte GitHub `jauresplj1-commits`. « Tiphaine » désigne ses commits (signés `tl-kenmogneyoute-ece`), envoyés depuis le compte `tiphaine1`.
 - **Date d'envoi et date de commit** : un commit garde l'heure où il a été enregistré, alors que GitHub garde l'heure où il l'a reçu. Mes 9 premiers commits sont ainsi datés du 09/12 entre 22:25 et 23:22, mais GitHub les a reçus le 10/12 à 00:25.
 
@@ -11,8 +11,8 @@ Je suis Jaurès PIMAGHA LONTCHI. J'ai écrit ce document pour que les dates affi
 
 1. Tiphaine a créé le dépôt le 18/11 et y a envoyé son travail en 9 envois, jusqu'au 09/12 à 20:05.
 2. Le 10/12 à 00:25, j'ai envoyé mon travail en un seul envoi de 9 commits. Il a modifié 9 fichiers de Tiphaine, en a supprimé 7 (`src/clean_silver.py` et 6 de ses captures) et a ajouté mes propres fichiers. Nous avons reconnu que c'était une erreur : son travail ne devait pas être remplacé.
-3. Le 10/12 à 08:02, Tiphaine a annulé cet envoi et ses propres ajouts du matin, par le commit « Retour à l'état du dépôt au commit b7a9e84 », « d'un commun accord entre les deux auteurs ». Ses fichiers ont retrouvé exactement leur contenu du 09/12 à 20:05. Les commits annulés restent dans l'historique.
-4. Le 10/12 à 23:36, j'ai renvoyé mon travail en 13 commits, sans modifier ni supprimer aucun fichier de Tiphaine (19 fichiers, identiques octet pour octet aux dernières versions qu'elle avait envoyées). Seul le README change : il ne contenait que son texte sur la détection au moment du paiement. J'ai déplacé ce texte tel quel dans `src/temps_reel.md` et j'ai rédigé le README demandé par l'énoncé.
+3. Le 10/12 à 08:02, Tiphaine a annulé cet envoi et ses propres ajouts du matin, par le commit « Retour à l'état du dépôt au commit b7a9e84 », « d'un commun accord entre les deux auteurs » (nous deux). Ses fichiers ont retrouvé exactement leur contenu du 09/12 à 20:05. Les commits annulés restent dans l'historique.
+4. Le 10/12 à 23:36, j'ai renvoyé mon travail en 13 commits, sans modifier ni supprimer aucun fichier de Tiphaine (19 fichiers, identiques aux dernières versions qu'elle avait envoyées). Seul le README change : il ne contenait que son texte sur la détection au moment du paiement. J'ai déplacé ce texte tel quel dans `src/temps_reel.md` et j'ai rédigé le README demandé par l'énoncé du TP.
 5. C'est pour cela que GitHub affiche « 10/12 08:02 » à côté de la plupart de ses scripts : c'est la date de sa restauration. Les dates d'origine (18/11, 23/11, 26/11, 09/12) restent visibles avec le bouton **History** de chaque fichier, ou dans la liste des commits.
 
 ## 2. Les 15 envois, dans l'ordre
@@ -59,7 +59,7 @@ Le commit « Retour à l'état du dépôt au commit b7a9e84 (09/12/2026, 19:05) 
 Cet envoi ne modifie ni ne supprime aucun fichier de Tiphaine : il ajoute des fichiers et déplace le texte de son README.
 
 - **Déplacement** : le texte de Tiphaine (ancien `README.md`) devient `src/temps_reel.md`, contenu inchangé.
-- **Nouveau README** : `README.md`, rédigé selon l'énoncé.
+- **Nouveau README** : `README.md`, rédigé selon l'énoncé du TP.
 - **Fichiers de code et manifestes (16)** : `k8s/cronjob-pipeline.yaml`, `requirements.txt`, `src/benchmark.py`, `src/cronjob.sh`, `src/env.sh`, `src/evaluation.py`, `src/iceberg_gold.py`, `src/ingest.sh`, `src/mllib_baseline.py`, `src/partition_date.py`, `src/quality_checks.py`, `src/regle_montant_rond.py`, `src/regles.py`, `src/run_all.sh`, `src/sweep_thresholds.py`, `src/verify_complet.py`.
 - **Captures et résultats (22)** : `evidence/01_service_onyxia.jpg`, `evidence/09_job_ingestion.jpg`, `evidence/10_silver_gold_pipeline.jpg`, `evidence/11_qualite_et_controles.jpg`, `evidence/12_evaluation_deux_reglages.jpg`, `evidence/13_verification_duckdb.jpg`, `evidence/14_detection_temps_reel.jpg`, `evidence/15_balayage_des_seuils.jpg`, `evidence/16_benchmark_pandas_duckdb_spark.jpg`, `evidence/17_regles_contre_mllib.jpg`, `evidence/18_silver_partitionne_par_jour.jpg`, `evidence/19_iceberg_voyage_dans_le_temps.jpg`, `evidence/20_experience_montant_rond.jpg`, `evidence/21_cronjob.jpg`, `evidence/22_s3_contenu.jpg`, `evidence/23_rejeu_clone_neuf.jpg`, `evidence/24_historique_git.jpg`, `evidence/25_arborescence.jpg`, `evidence/fig_seuils.png`, `evidence/resultats_benchmark.txt`, `evidence/resultats_regle_montant_rond.txt`, `evidence/resultats_seuils.csv`.
 
