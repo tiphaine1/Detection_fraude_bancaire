@@ -9,7 +9,7 @@ Service Onyxia **Vscode-pyspark** (image `py3.13.15-spark4.1.1`, 3000 Mi, rôle 
 - **Nom** : transactions par carte synthétiques (`transactions.csv`), vérité terrain `labels.csv`
 - **URL** : produites par [`src/generate_fraud.py`](src/generate_fraud.py) (graine 23), aucune donnée réelle
 - **Licence** : données générées par nous, libres de réutilisation
-- **Date de génération** : 09/12/2026 · **Taille** : 2,13 Mo (36 670 lignes, 480 fraudes)
+- **Date de génération** : 26/11/2026 · **Taille** : 2,13 Mo (36 670 lignes, 480 fraudes)
 
 ## Problématique
 Peut-on repérer les paiements par carte frauduleux avec des règles simples (rafale, voyage impossible, montant anormal) ? Combien de fraudes retrouvent-elles, au prix de combien de clients bloqués à tort ?
