@@ -1,6 +1,6 @@
 # Détection de fraude bancaire avec Spark sur Onyxia
 
-**Auteurs ** : KENMOGNE YOUTE Tiphaine Laure, PIMAGHA LONTCHI Jaurès
+**Auteurs** : KENMOGNE YOUTE Tiphaine Laure, PIMAGHA LONTCHI Jaurès
 
 ## Prérequis
 Service Onyxia **Vscode-pyspark** (image `py3.13.15-spark4.1.1`, 3000 Mi, rôle Kubernetes `admin`) avec `kubectl`, `aws` et PySpark ; en plus : `pip install -r requirements.txt`.
